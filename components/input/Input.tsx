@@ -137,7 +137,8 @@ class Input extends React.Component<InputProps, InputState> {
 
   static getDerivedStateFromProps(nextProps: InputProps, { prevValue }: InputState) {
     const newState: Partial<InputState> = { prevValue: nextProps.value };
-    if (nextProps.value !== undefined || prevValue !== nextProps.value) {
+    // Only update state from props when component is controlled
+    if ('value' in nextProps) {
       newState.value = nextProps.value;
     }
     return newState;

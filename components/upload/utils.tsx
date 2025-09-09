@@ -104,6 +104,18 @@ export function previewImage(file: File | Blob): Promise<string> {
 
       resolve(dataURL);
     };
-    img.src = window.URL.createObjectURL(file);
+    // Handle image load error and revoke object URL to avoid memory leaks
+    img.onerror = () => {
+      try {
+        document.body.removeChild(canvas);
+      } catch (e) {}
+      resolve('');
+    };
+    const objectUrl = window.URL.createObjectURL(file);
+    img.src = objectUrl;
+    // Revoke after image loaded or errored to release memory
+    img.onloadend = () => {
+      window.URL.revokeObjectURL(objectUrl);
+    };
   });
 }

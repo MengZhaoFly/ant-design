@@ -110,7 +110,8 @@ export default class Row extends React.Component<RowProps, RowState> {
       ...(gutter[1]! > 0
         ? {
             marginTop: gutter[1]! / -2,
-            marginBottom: gutter[1]! / 2,
+            // Should mirror marginTop: use negative half to counter child paddings
+            marginBottom: gutter[1]! / -2,
           }
         : {}),
       ...style,
